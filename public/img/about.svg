@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="g1" cx="20%" cy="15%" r="90%">
+      <stop offset="0%" stop-color="#14324a"/>
+      <stop offset="55%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#020409"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11263a"/>
+      <stop offset="100%" stop-color="#0a1423"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#5eead4" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <circle cx="1300" cy="150" r="260" fill="url(#glow)"/>
+  <circle cx="300" cy="750" r="320" fill="url(#glow)" opacity="0.6"/>
+  <text x="120" y="200" font-family="monospace" font-size="64" font-weight="700" fill="#e6e9f0">models<b style="fill:#5eead4">.grid</b></text>
+  <g font-family="monospace" font-size="30">
+    <rect x="120" y="280" width="340" height="90" rx="14" fill="url(#chip)" stroke="#5eead4" stroke-opacity="0.35"/>
+    <text x="145" y="325" fill="#5eead4">claude-sonnet-4-5</text>
+    <text x="145" y="358" fill="#8b96ab">$8.60 / $42.80</text>
+    <rect x="520" y="280" width="340" height="90" rx="14" fill="url(#chip)" stroke="#a78bfa" stroke-opacity="0.35"/>
+    <text x="545" y="325" fill="#a78bfa">claude-fable-5</text>
+    <text x="545" y="358" fill="#8b96ab">$25.00 / $125.00</text>
+    <rect x="920" y="280" width="340" height="90" rx="14" fill="url(#chip)" stroke="#79c0ff" stroke-opacity="0.35"/>
+    <text x="945" y="325" fill="#79c0ff">gpt-5-4-mini</text>
+    <text x="945" y="358" fill="#8b96ab">$1.60 / $9.45</text>
+    <rect x="120" y="420" width="340" height="90" rx="14" fill="url(#chip)" stroke="#ffa657" stroke-opacity="0.35"/>
+    <text x="145" y="465" fill="#ffa657">grok-4-5</text>
+    <text x="145" y="498" fill="#8b96ab">$1.80 / $5.40</text>
+    <rect x="520" y="420" width="340" height="90" rx="14" fill="url(#chip)" stroke="#7ee787" stroke-opacity="0.35"/>
+    <text x="545" y="465" fill="#7ee787">deepseek-v4-pro</text>
+    <text x="545" y="498" fill="#8b96ab">$1.35 / $2.60</text>
+    <rect x="920" y="420" width="340" height="90" rx="14" fill="url(#chip)" stroke="#5eead4" stroke-opacity="0.3"/>
+    <text x="945" y="465" fill="#5eead4">gemini-3-5-flash</text>
+    <text x="945" y="498" fill="#8b96ab">$4.05 / $24.30</text>
+  </g>
+  <text x="120" y="640" font-family="monospace" font-size="42" font-weight="700" fill="#e6e9f0">44+ models</text>
+  <text x="120" y="700" font-family="monospace" font-size="30" fill="#8b96ab">one key · one endpoint · pay per token</text>
+</svg>
