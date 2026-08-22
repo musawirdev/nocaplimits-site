@@ -36,11 +36,13 @@ export const Splash = () => {
       {/* horizontal lockup: avatar + wordmark */}
       <div className="flex items-center gap-4 md:gap-5">
         <div className="relative size-20 md:size-24">
-          <div className="size-full overflow-hidden rounded-full border border-white">
+          {/* spinning ring around the logo */}
+          <div className="splash-spin absolute -inset-[6px] rounded-full border-2 border-white/30 border-t-white" />
+          <div className="size-full overflow-hidden rounded-full border border-white bg-black">
             <img
-              src="/img/popeye.jpg"
+              src="/img/logo.jpg"
               alt=""
-              className="size-full object-cover"
+              className="size-full object-cover invert"
             />
           </div>
         </div>
