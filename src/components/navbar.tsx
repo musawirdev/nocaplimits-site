@@ -1,85 +1,56 @@
-import gsap from "gsap";
-import { useEffect, useRef, useState } from "react";
-import { TiLocationArrow } from "react-icons/ti";
-import { useWindowScroll } from "react-use";
+import { useEffect, useState } from "react";
 
 import { LINKS, NAV_ITEMS } from "@/constants";
 
-import { Button } from "./button";
-
 export const Navbar = () => {
-  const navContainerRef = useRef<HTMLDivElement>(null);
-
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isNavVisible, setIsNavVisible] = useState(false);
-
-  const { y: currentScrollY } = useWindowScroll();
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (currentScrollY === 0) {
-      setIsNavVisible(true);
-      navContainerRef.current?.classList.remove("floating-nav");
-    } else if (currentScrollY > lastScrollY) {
-      setIsNavVisible(false);
-      navContainerRef.current?.classList.add("floating-nav");
-    } else if (currentScrollY < lastScrollY) {
-      setIsNavVisible(true);
-      navContainerRef.current?.classList.add("floating-nav");
-    }
-
-    setLastScrollY(currentScrollY);
-  }, [currentScrollY, lastScrollY]);
-
-  useEffect(() => {
-    gsap.to(navContainerRef.current, {
-      y: isNavVisible ? 0 : -100,
-      opacity: isNavVisible ? 1 : 0,
-      duration: 0.2,
-    });
-  }, [isNavVisible]);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header
-      ref={navContainerRef}
-      className="fixed inset-x-0 top-4 z-50 h-16 border-none transition-all duration-700 sm:inset-x-6"
+      className={
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500 " +
+        (scrolled ? "floating-nav" : "")
+      }
     >
-      <div className="absolute top-1/2 w-full -translate-y-1/2">
-        <nav className="flex size-full items-center justify-between p-4">
-          <div className="flex items-center gap-7">
-            <a href="#hero" className="transition hover:opacity-75">
-              <span className="special-font text-2xl text-blue-50">
-                Nocap<b>Limits</b>
-              </span>
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        <a href="#hero" className="flex items-center gap-2.5">
+          <img src="/img/logo.webp" alt="" className="size-7 rounded-full" />
+          <span className="text-[15px] font-semibold tracking-tight text-white">
+            NoCap<span className="text-zinc-400">Limits</span>
+          </span>
+        </a>
+
+        <div className="hidden items-center md:flex">
+          {NAV_ITEMS.map(({ label, href }) => (
+            <a key={href} href={href} className="nav-hover-btn">
+              {label}
             </a>
-          </div>
+          ))}
+        </div>
 
-          <div className="flex h-full items-center">
-            <div className="hidden md:block">
-              {NAV_ITEMS.map(({ label, href }) => (
-                <a key={href} href={href} className="nav-hover-btn">
-                  {label}
-                </a>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-4">
-              <a href={LINKS.dashboard} className="nav-hover-btn hidden sm:block">
-                Login
-              </a>
-
-              <Button
-                id="get-key-button"
-                leftIcon={TiLocationArrow}
-                containerClass="bg-yellow-300 flex-center gap-1"
-              >
-                <a href={LINKS.signup} className="text-black">
-                  Get free key
-                </a>
-              </Button>
-            </div>
-          </div>
-        </nav>
-      </div>
+        <div className="flex items-center gap-5">
+          <a
+            href={LINKS.dashboard}
+            className="hidden text-[13px] font-medium text-zinc-400 transition-colors hover:text-white sm:block"
+          >
+            Log in
+          </a>
+          <a
+            id="get-key-button"
+            href={LINKS.signup}
+            className="rounded-full bg-white px-4 py-2 text-[13px] font-medium text-black transition-all duration-300 hover:bg-zinc-200 active:scale-[0.98]"
+          >
+            Get free key
+          </a>
+        </div>
+      </nav>
     </header>
   );
 };

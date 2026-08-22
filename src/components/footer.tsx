@@ -1,47 +1,40 @@
-import { SOCIAL_LINKS } from "@/constants";
-import { LINKS } from "@/constants";
+import { LINKS, SOCIAL_LINKS } from "@/constants";
 
 export const Footer = () => {
   return (
-    <footer className="w-screen bg-violet-300 py-4 text-violet-50">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-8 md:flex-row">
-        <p className="text-center text-sm md:text-left">
-          &copy; <strong className="font-semibold">NocapLimits</strong>{" "}
-          {new Date().getFullYear()}. All rights reserved.
+    <footer className="w-full border-t border-white/[0.06] py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 md:flex-row md:px-8">
+        <div className="flex items-center gap-2.5">
+          <img src="/img/logo.webp" alt="" className="size-6 rounded-full" />
+          <span className="text-sm font-semibold text-white">
+            NoCap<span className="text-zinc-400">Limits</span>
+          </span>
+        </div>
+
+        <p className="text-xs text-zinc-600">
+          &copy; {new Date().getFullYear()} NoCapLimits. All rights reserved.
         </p>
 
-        <div className="flex justify-center gap-4 md:justify-start">
+        <div className="flex items-center gap-5">
+          <a
+            href={LINKS.apiDoc}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-xs text-zinc-500 transition-colors hover:text-white"
+          >
+            API
+          </a>
           {SOCIAL_LINKS.map(({ href, icon: Icon }) => (
             <a
               key={href}
               href={href}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-violet-50 transition-colors duration-500 ease-in-out hover:opacity-75"
+              className="text-zinc-600 transition-colors hover:text-white"
             >
-              <Icon />
+              <Icon className="size-4" />
             </a>
           ))}
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <a
-            href={LINKS.apiDoc}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-center text-sm transition hover:underline hover:opacity-75 md:text-right"
-          >
-            API
-          </a>
-
-          <b>|</b>
-
-          <a
-            href="#"
-            className="text-center text-sm transition hover:underline hover:opacity-75 md:text-right"
-          >
-            Terms
-          </a>
         </div>
       </div>
     </footer>

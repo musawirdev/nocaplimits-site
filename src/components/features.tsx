@@ -1,162 +1,80 @@
-import { PropsWithChildren, useRef, useState } from "react";
-import { TiLocationArrow } from "react-icons/ti";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 
-interface BentoTiltProps {
-  className?: string;
-}
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(useGSAP);
 
-const BentoTilt = ({
-  children,
-  className = "",
-}: PropsWithChildren<BentoTiltProps>) => {
-  const [transformStyle, setTransformStyle] = useState("");
-  const itemRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!itemRef.current) return;
-
-    const { left, top, width, height } =
-      itemRef.current.getBoundingClientRect();
-
-    const relativeX = (e.clientX - left) / width;
-    const relativeY = (e.clientY - top) / height;
-
-    const tiltX = (relativeY - 0.5) * 5;
-    const tiltY = (relativeX - 0.5) * -5;
-
-    const newTransform = `perspective(700px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(0.98, 0.98, 0.98)`;
-
-    setTransformStyle(newTransform);
-  };
-  const handleMouseLeave = () => {
-    setTransformStyle("");
-  };
-
-  return (
-    <div
-      ref={itemRef}
-      className={className}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ transform: transformStyle }}
-    >
-      {children}
-    </div>
-  );
-};
-
-interface BentoCardProps {
-  gradient: string;
-  title: React.ReactNode;
-  description?: string;
-  className?: string;
-}
-
-const BentoCard = ({ gradient, title, description, className = "" }: BentoCardProps) => {
-  return (
-    <article className={"relative size-full overflow-hidden " + className}>
-      <div
-        className="absolute top-0 left-0 size-full"
-        style={{ background: gradient }}
-      />
-      <div className="absolute -top-10 -right-10 size-40 rounded-full bg-white/10 blur-3xl" />
-
-      <div className="relative z-10 flex size-full flex-col justify-between p-5 text-blue-50">
-        <div>
-          <h1 className="bento-title special-font">{title}</h1>
-          {description && (
-            <p className="tetx-xl mt-3 max-w-64 md:text-base">{description}</p>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-};
+const FEATURES = [
+  {
+    n: "01",
+    title: "Drop-in compatible",
+    desc: "Anthropic-format /v1/messages. Claude Code, OpenCode, Cursor — swap the base URL and your tools work unchanged.",
+  },
+  {
+    n: "02",
+    title: "Auto router",
+    desc: "One model id — auto — picks the best engine per request. You never choose wrong, never overpay for overkill.",
+  },
+  {
+    n: "03",
+    title: "Keys that obey you",
+    desc: "Create, revoke and freeze keys from your dashboard in one click. Shown once, stored hashed.",
+  },
+  {
+    n: "04",
+    title: "Honest metering",
+    desc: "Live per-model usage and spend down to the mill. Even mid-stream disconnects are metered exactly.",
+  },
+  {
+    n: "05",
+    title: "No cap limits",
+    desc: "Free tier on signup, no subscriptions, no seat math. Top up when you need, pay only for tokens.",
+  },
+  {
+    n: "06",
+    title: "44+ models",
+    desc: "Claude, GPT, Gemini, Grok, DeepSeek, Qwen, GLM, Kimi, MiniMax and more behind a single key.",
+  },
+];
 
 export const Features = () => {
+  useGSAP(() => {
+    gsap.utils.toArray<HTMLElement>(".feature-card").forEach((card, i) => {
+      gsap.from(card, {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        delay: (i % 3) * 0.08,
+        scrollTrigger: { trigger: card, start: "top 85%" },
+      });
+    });
+  }, []);
+
   return (
-    <section id="features" className="bg-black pb-52">
-      <div className="container mx-auto px-3 md:px-10">
-        <div className="px-5 py-32">
-          <p className="font-circular-web text-lg text-blue-50">
-            Built for the API economy
-          </p>
+    <section id="features" className="w-full py-28 md:py-36">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <p className="kicker">Why NoCapLimits</p>
+        <h2 className="mt-3 max-w-xl font-zentry text-4xl leading-tight tracking-tight text-white md:text-5xl">
+          Built like infrastructure,
+          <br />
+          <span className="text-zinc-500">priced like a utility.</span>
+        </h2>
 
-          <p className="font-circular-web max-w-md text-lg text-blue-50 opacity-50">
-            One endpoint, every frontier model. Swap your base URL and keep
-            building — your tools work unchanged.
-          </p>
-        </div>
-
-        <BentoTilt className="border-hsla relative mb-7 h-96 w-full overflow-hidden rounded-md md:h-[65vh]">
-          <BentoCard
-            gradient="radial-gradient(120% 160% at 15% 10%, #123 0%, #0b0e14 60%)"
-            title={
-              <>
-                drop-<b>i</b>n
-              </>
-            }
-            description="Anthropic-compatible /v1/messages. Claude Code, OpenCode, Cursor — point them at api.nocaplimits.com and go."
-          />
-        </BentoTilt>
-
-        <div
-          id="nexus"
-          className="grid h-[135vh] grid-cols-2 grid-rows-3 gap-7"
-        >
-          <BentoTilt className="bento-tilt_1 row-span-1 md:col-span-1 md:row-span-2">
-            <BentoCard
-              gradient="radial-gradient(120% 160% at 20% 20%, #1d3a4a 0%, #0b0e14 65%)"
-              title={
-                <>
-                  a<b>u</b>to
-                </>
-              }
-              description="One model id — the router picks the best engine per request. You never choose wrong."
-            />
-          </BentoTilt>
-
-          <BentoTilt className="bento-tilt_1 row-span-1 ms-32 md:col-span-1 md:ms-0">
-            <BentoCard
-              gradient="radial-gradient(120% 160% at 80% 20%, #2a1d4a 0%, #0b0e14 65%)"
-              title={
-                <>
-                  k<b>e</b>ys
-                </>
-              }
-              description="Create, revoke and freeze keys from your dashboard in one click."
-            />
-          </BentoTilt>
-
-          <BentoTilt className="bento-tilt_1 me-14 md:col-span-1 md:me-0">
-            <BentoCard
-              gradient="radial-gradient(120% 160% at 20% 80%, #0f3a2e 0%, #0b0e14 65%)"
-              title={
-                <>
-                  m<b>e</b>ters
-                </>
-              }
-              description="Live per-model usage and spend. No mystery bills — ever."
-            />
-          </BentoTilt>
-
-          <BentoTilt className="bento-tilt_2">
-            <div className="flex size-full flex-col justify-between bg-yellow-300 p-5">
-              <h1 className="bento-title special-font max-w-64 text-black">
-                No c<b>a</b>p limits
-              </h1>
-
-              <TiLocationArrow className="m-5 scale-[5] self-end" />
-            </div>
-          </BentoTilt>
-
-          <BentoTilt className="bento-tilt_2">
-            <div className="flex size-full items-center justify-center bg-[#0f1422] p-5">
-              <p className="special-font text-center text-4xl text-blue-50 md:text-6xl">
-                44+ <br /> m<b>o</b>dels
-              </p>
-            </div>
-          </BentoTilt>
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map(({ n, title, desc }) => (
+            <article
+              key={n}
+              className="feature-card panel group p-6 transition-colors duration-300 hover:border-white/[0.18]"
+            >
+              <span className="font-mono text-xs text-zinc-600">{n}</span>
+              <h3 className="mt-4 text-lg font-semibold tracking-tight text-white">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{desc}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

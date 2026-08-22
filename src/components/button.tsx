@@ -1,12 +1,10 @@
-import type { PropsWithChildren } from "react";
-import type { IconType } from "react-icons";
+import type { PropsWithChildren, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 interface ButtonProps {
   id?: string;
-  leftIcon?: IconType;
-  rightIcon?: IconType;
+  children: ReactNode;
   containerClass?: string;
 }
 
@@ -14,24 +12,16 @@ export const Button = ({
   id,
   children,
   containerClass,
-  leftIcon: LeftIcon,
-  rightIcon: RightIcon,
 }: PropsWithChildren<ButtonProps>) => {
   return (
     <button
       id={id}
       className={cn(
-        "group relative z-10 w-fit cursor-pointer overflow-hidden rounded-full bg-violet-50 px-7 py-3 text-black transition hover:opacity-75",
+        "inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all duration-300 hover:bg-zinc-200 active:scale-[0.98]",
         containerClass
       )}
     >
-      {LeftIcon ? <LeftIcon /> : null}
-
-      <p className="font-general relative inline-flex overflow-hidden text-xs uppercase">
-        {children}
-      </p>
-
-      {RightIcon ? <RightIcon /> : null}
+      {children}
     </button>
   );
 };

@@ -14,8 +14,8 @@ export const LINKS = {
 } as const;
 
 export const SOCIAL_LINKS = [
-  { href: "https://t.me/nocaplimits", icon: FaTelegram },
-  { href: "https://x.com/nocaplimits", icon: FaXTwitter },
-  { href: "mailto:support@nocaplimits.com", icon: FaEnvelope },
-  { href: "https://github.com", icon: FaGithub },
+  { href: "https://t.me/nocaplimits", icon: FaTelegram, label: "Telegram" },
+  { href: "https://x.com/nocaplimits", icon: FaXTwitter, label: "X" },
+  { href: "mailto:support@nocaplimits.com", icon: FaEnvelope, label: "Email" },
+  { href: "https://github.com", icon: FaGithub, label: "GitHub" },
 ] as const;

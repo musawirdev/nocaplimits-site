@@ -1,89 +1,55 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
-import { TiLocationArrow } from "react-icons/ti";
 
 import { Button } from "./button";
 import { LINKS } from "@/constants";
 
-gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
-
 export const Hero = () => {
   useGSAP(() => {
-    gsap.set("#video-frame", {
-      clipPath: "polygon(14% 0%, 72% 0%, 90% 90%, 0% 100%)",
-      borderRadius: "0 0 40% 10%",
-    });
-
-    gsap.from("#video-frame", {
-      clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-      borderRadius: "0 0 0 0",
-      ease: "power1.inOut",
-      scrollTrigger: {
-        trigger: "#video-frame",
-        start: "center center",
-        end: "bottom center",
-        scrub: true,
-      },
-    });
-  });
-
-  useGSAP(() => {
-    gsap.from("#hero-copy", {
-      y: 60,
+    gsap.from(".hero-fade", {
+      y: 24,
       opacity: 0,
-      duration: 1.2,
+      duration: 0.9,
       ease: "power3.out",
-      delay: 0.3,
+      stagger: 0.08,
     });
-  });
+  }, []);
 
   return (
-    <section id="hero" className="relative h-dvh w-screen overflow-x-hidden">
-      <div
-        id="video-frame"
-        className="bg-blue-75 relative z-10 h-dvh w-screen overflow-hidden rounded-lg"
-      >
-        {/* animated gradient canvas (replaces the old video background) */}
-        <div className="absolute top-0 left-0 size-full bg-[radial-gradient(120%_120%_at_20%_10%,#12263a_0%,#0b0e14_45%,#020409_100%)]" />
-        <div className="absolute -top-24 -left-24 size-96 rounded-full bg-cyan-400/20 blur-[120px]" />
-        <div className="absolute right-0 bottom-0 size-[28rem] rounded-full bg-violet-500/20 blur-[140px]" />
-        <div className="absolute top-1/3 left-1/2 size-72 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[100px]" />
-        {/* subtle grid */}
-        <div className="absolute top-0 left-0 size-full opacity-[0.15] [background-image:linear-gradient(#5eead4_1px,transparent_1px),linear-gradient(90deg,#5eead4_1px,transparent_1px)] [background-size:56px_56px]" />
+    <section id="hero" className="relative min-h-dvh w-full flex items-center justify-center overflow-hidden">
+      {/* subtle radial glow - barely there */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.03)_0%,_transparent_60%)]" />
 
-        <h1 className="special-font hero-heading text-blue-75 absolute right-5 bottom-5 z-40">
-          Nocap<b>Limits</b>
+      <div className="relative z-10 max-w-6xl px-5 md:px-8 text-center">
+        <p className="hero-fade kicker">One endpoint · Every model</p>
+
+        <h1 className="hero-fade mt-4 font-zentry text-5xl md:text-7xl lg:text-[5.5rem] leading-[1] tracking-tight text-white">
+          Every model. <br />
+          <span className="text-zinc-400">No cap limits.</span>
         </h1>
 
-        <div id="hero-copy" className="absolute top-0 left-0 z-40 size-full">
-          <div className="mt-24 px-5 sm:px-10">
-            <h1 className="special-font hero-heading text-blue-100">
-              Every m<b>o</b>del.
-            </h1>
+        <p className="hero-fade mt-6 max-w-2xl mx-auto text-base md:text-lg text-zinc-400 leading-relaxed">
+          Drop-in Anthropic-compatible API. 44+ frontier models — Claude, GPT, Gemini, Grok, DeepSeek, Qwen.
+          Pay per token. No subscriptions. No rate limit theater.
+        </p>
 
-            <p className="font-robert-regular mb-5 max-w-md text-blue-100">
-              44+ models · Claude, GPT, Gemini, Grok & more <br />
-              No cap limits. Pay per token only.
-            </p>
-
-            <Button
-              id="get-free-key"
-              leftIcon={TiLocationArrow}
-              containerClass="bg-yellow-300 flex-center gap-1"
-            >
-              <a href={LINKS.signup} className="text-black">
-                Get your free key
-              </a>
-            </Button>
-          </div>
+        <div className="hero-fade mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href={LINKS.signup}>
+            <Button id="get-free-key">Get your free key</Button>
+          </a>
+          <a
+            href={LINKS.apiDoc}
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-medium text-zinc-400 transition-all duration-300 hover:border-white/30 hover:text-white"
+          >
+            View API docs
+          </a>
         </div>
       </div>
 
-      <h1 className="special-font hero-heading absolute right-5 bottom-5 text-black">
-        Nocap<b>Limits</b>
-      </h1>
+      {/* bottom logo mark */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-5">
+        <img src="/img/logo.webp" alt="" className="size-10 rounded-full" />
+      </div>
     </section>
   );
 };
