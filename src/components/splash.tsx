@@ -38,13 +38,11 @@ export const Splash = () => {
         <div className="relative size-20 md:size-24">
           {/* spinning ring around the logo */}
           <div className="splash-spin absolute -inset-[6px] rounded-full border-2 border-white/30 border-t-white" />
-          <div className="size-full overflow-hidden rounded-full border border-white bg-black">
-            <img
-              src="/img/logo.png"
-              alt=""
-              className="size-full object-cover"
-            />
-          </div>
+          <img
+            src="/img/logo.webp"
+            alt=""
+            className="size-full"
+          />
         </div>
         <h1
           className="select-none text-3xl font-bold tracking-tight text-white md:text-5xl"
