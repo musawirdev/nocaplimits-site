@@ -34,8 +34,8 @@ export const Splash = () => {
       aria-hidden
     >
       {/* horizontal lockup: avatar + wordmark */}
-      <div className="flex items-center gap-4 md:gap-5">
-        <div className="relative size-20 md:size-24">
+      <div className="flex items-center gap-3 md:gap-4">
+        <div className="relative size-14 md:size-16">
           {/* spinning ring around the logo */}
           <div className="splash-spin absolute -inset-[6px] rounded-full border-2 border-white/30 border-t-white" />
           <img
@@ -45,7 +45,7 @@ export const Splash = () => {
           />
         </div>
         <h1
-          className="select-none text-3xl font-bold tracking-tight text-white md:text-5xl"
+          className="select-none text-xl font-bold tracking-tight text-white md:text-3xl"
           style={{ fontFamily: "var(--font-helvetica)" }}
         >
           NoCapLimits
