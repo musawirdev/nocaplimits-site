@@ -66,7 +66,7 @@ export const Features = () => {
           {FEATURES.map(({ n, title, desc }) => (
             <article
               key={n}
-              className="feature-card panel group p-6 transition-colors duration-300 hover:border-white/[0.18]"
+              className="feature-card panel group p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.18] hover:bg-white/[0.04]"
             >
               <span className="font-mono text-xs text-zinc-600">{n}</span>
               <h3 className="mt-4 text-lg font-semibold tracking-tight text-white">

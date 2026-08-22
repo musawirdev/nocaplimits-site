@@ -4,12 +4,31 @@ import { LINKS, NAV_ITEMS } from "@/constants";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // scrollspy — highlight the section currently in view
+  useEffect(() => {
+    const ids = NAV_ITEMS.map((i) => i.href.slice(1));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -29,7 +48,16 @@ export const Navbar = () => {
 
         <div className="hidden items-center md:flex">
           {NAV_ITEMS.map(({ label, href }) => (
-            <a key={href} href={href} className="nav-hover-btn">
+            <a
+              key={href}
+              href={href}
+              className={
+                "nav-hover-btn" +
+                (active === href
+                  ? " text-white after:origin-bottom-left after:scale-x-100"
+                  : "")
+              }
+            >
               {label}
             </a>
           ))}

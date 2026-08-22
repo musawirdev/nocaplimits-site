@@ -38,8 +38,8 @@ export ANTHROPIC_BASE_URL=https://api.nocaplimits.com
 export ANTHROPIC_API_KEY=sk-live-xxxxxxxxxxxx
 
 # that's it
-claude .
-`}</pre>
+claude .`}</pre>
+            <span className="term-cursor" aria-hidden />
           </div>
         </div>
 
