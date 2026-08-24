@@ -1,4 +1,4 @@
-import { FaTelegram, FaXTwitter, FaEnvelope, FaGithub } from "react-icons/fa6";
+import { FaTelegram, FaXTwitter, FaEnvelope } from "react-icons/fa6";
 
 export const NAV_ITEMS = [
   { label: "Features", href: "#features" },
@@ -17,5 +17,4 @@ export const SOCIAL_LINKS = [
   { href: "https://t.me/nocaplimits", icon: FaTelegram, label: "Telegram" },
   { href: "https://x.com/nocaplimits", icon: FaXTwitter, label: "X" },
   { href: "mailto:support@nocaplimits.com", icon: FaEnvelope, label: "Email" },
-  { href: "https://github.com", icon: FaGithub, label: "GitHub" },
 ] as const;
